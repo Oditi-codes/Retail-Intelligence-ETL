@@ -71,3 +71,56 @@ A JSON audit report captures:
 - Duplicate flags do not establish erroneous duplication.
 - Customer-level metrics exclude unidentified customers.
 - Database loading is implemented in the next phase.
+
+## 8. Database Design
+
+The current implementation uses SQLite as a relational
+database with SQLAlchemy for database connectivity.
+
+The retail_transactions table stores validated
+invoice-level line items.
+
+- Primary key: source_row_id
+- Mandatory fields enforced through NOT NULL constraints
+- Quantity and price validation through CHECK constraints
+- Indexes on invoice, customer, product and month fields
+
+## 9. Loading Strategy
+
+The pipeline uses full-refresh batch loading.
+
+Existing records are deleted before validated records
+are inserted in batches of 5,000.
+
+Deletion and insertion occur within a database
+transaction. The loaded record count is reconciled
+against the accepted record count.
+
+This strategy prevents repeated ingestion from
+accumulating duplicate database records.
+
+## 10. SQL Analytics
+
+Six analytical reports are generated using:
+
+- Conditional aggregation
+- Distinct counts
+- Grouping and filtering
+- Common Table Expressions (CTEs)
+- Window functions
+- Month-on-month growth calculations
+
+## 11. Pipeline Integration
+
+The pipeline.py module coordinates extraction,
+transformation, database loading and analytics.
+
+Execution logging records pipeline stages, failures
+and completion time.
+
+## 12. Database Reconciliation
+
+Accepted records: 541,907
+
+Database record count is validated against the
+accepted population during loading.

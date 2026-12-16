@@ -9,6 +9,8 @@ from transform import transform_data, save_outputs
 from load import load_data
 from analyze import run_analytics
 
+(ROOT / "logs").mkdir(parents=True, exist_ok=True)
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s",
