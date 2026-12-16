@@ -19,7 +19,7 @@ analytics.
 | Category | Technologies |
 |---|---|
 | Programming | Python |
-| Data Processing | Pandas, NumPy |
+| Data Processing | Pandas, NumPy, Pytest |
 | Data Extraction | OpenPyXL |
 | Database | SQLite |
 | Database Connectivity | SQLAlchemy |
@@ -163,6 +163,21 @@ and retained pending business-level verification.
 - [ETL Design](docs/etl_design.md)
 - [Development Log](docs/development_log.md)
 
+
+## Automated Testing
+
+The project includes 13 automated test cases using
+Pytest, covering transformation logic, data quality
+rules, financial calculations, record reconciliation
+and database integrity.
+
+After executing the ETL pipeline, run:
+
+    python -m pytest tests/ -v
+
+See [Testing Documentation](docs/testing.md).
+
+
 ## Limitations
 
 - Duplicate occurrences are retained and may influence
@@ -195,6 +210,7 @@ Planned extensions:
 Chen, D. (2015). Online Retail [Dataset].
 UCI Machine Learning Repository.
 https://doi.org/10.24432/C5BW33
+
 
 ## Author
 
